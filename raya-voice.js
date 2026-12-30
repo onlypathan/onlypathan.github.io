@@ -44,7 +44,7 @@
     current = button;
     label(button, true);
     const voice = pickVoice();
-    const spoken = text.replace(/(\d)\s*–\s*(\d)/g, '$1 to $2').replace(/\s*·\s*/g, ', ');
+    const spoken = text.replace(/^•\s*(.*)$/gm, '$1.').replace(/(\d)\s*–\s*(\d)/g, '$1 to $2').replace(/\s*·\s*/g, ', ');
     // One sentence at a time: some browsers cut off a single long speech.
     const parts = spoken.split(/(?<=[.!?;])\s+/).filter(Boolean);
     parts.forEach((part, i) => {
